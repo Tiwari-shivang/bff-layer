@@ -1,23 +1,25 @@
-import { Controller, Get, Req, Res } from "@nestjs/common";
+import { Controller, Get, Inject, Req, Res, UseGuards } from "@nestjs/common";
 import { agentClient } from "src/config/agentLayer";
 import { beClient } from "src/config/beLayer";
 import { DashboardResponse, document, starred } from "src/DTOs/DashboardResponse";
+import { GuardService } from "src/services/GuardService";
 
 @Controller("/dashboard")
 export class dashboardController {
+    constructor(@Inject('beClient')private beClient){}
+    @UseGuards(GuardService)
     @Get("")
     async getDashboardData(@Req() req, @Res() res) {
-        const cookie = req.headers.cookie;
-        const statsRes = await beClient.get("/dashboard/stats", {
+        const statsRes = await this.beClient.get("/dashboard/stats");
+        const starredRes = await agentClient.get("/agent/bookmarks/abc", {
             headers: {
-                cookie: cookie
+                Cookie: req.headers.cookie
             }
         });
-        const starredRes = await agentClient.get("/agent/bookmarks/abc");
 
-        const kbsRes = await beClient.get("/file/get-all", {
+        const kbsRes = await this.beClient.get("/file/get-all", {
             headers: {
-                cookie: cookie
+                Cookie: req.headers.cookie
             }
         })
 
