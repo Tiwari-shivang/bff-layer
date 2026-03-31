@@ -12,9 +12,11 @@ export class GuardService implements CanActivate{
             acc[key] = val;
             return acc;
         }, {})
+        console.log(cookies)
         const token = cookies.access_token;
         try{
             const user = this.authService.verifyToken(token);
+            request.user = user;
             return true;
         }
         catch(e){

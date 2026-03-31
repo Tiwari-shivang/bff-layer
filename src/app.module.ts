@@ -4,6 +4,9 @@ import { JwtModule } from "@nestjs/jwt";
 import { AuthService } from "./services/AuthService";
 import { GuardService } from "./services/GuardService";
 import { beClient } from "./config/beLayer";
+import { fileController } from "./controllers/fileController";
+import { AgentController } from "./controllers/agentController";
+import { AuthController } from "./controllers/authController";
 
 @Module({
     imports: [
@@ -12,6 +15,6 @@ import { beClient } from "./config/beLayer";
         })
     ],
     providers: [AuthService, GuardService, beClient],
-    controllers: [dashboardController]
+    controllers: [dashboardController, fileController, AgentController, AuthController]
 })
 export class AppModule{}

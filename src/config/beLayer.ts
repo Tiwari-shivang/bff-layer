@@ -6,6 +6,7 @@ export const beClient = {
     useFactory: (req: any) => {
         const axiosInstance = axios.create({
             baseURL: 'http://localhost:8080',
+            withCredentials: true
         })
 
         axiosInstance.interceptors.request.use((config) => {
